@@ -1,0 +1,131 @@
+{% extends "portfolio/base.html" %}
+{% block content %}
+<style>
+  .row {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  body {
+    overflow-x: hidden;
+  }
+</style>
+
+<div class="container py-5">
+  <h2 class="mb-5 text-center">Education Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- Add Education Card -->
+    <div class="col-lg-5 col-md-12">
+      <div class="card border-0 shadow-lg rounded h-100 p-4">
+        <h3 class="mb-4 text-primary">Add Education</h3>
+        <p class="text-muted mb-3">Add your educational qualifications including degree, institution, and year.</p>
+        <form method="POST">
+          {% csrf_token %}
+          {{ education_form.as_p }}
+          <button type="submit" name="save_education" class="btn btn-primary mt-3 w-100">Add Education</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Existing Education Card -->
+    <div class="col-lg-7 col-md-12">
+      <div class="card border-0 shadow-lg rounded h-100 p-4">
+        <h3 class="mb-4 text-success">Existing Education</h3>
+        <p class="text-muted mb-3">Search, view, or delete education records below.</p>
+
+        <!-- Search Box -->
+        <input type="text" id="eduSearch" class="form-control mb-4" placeholder="Search Education...">
+
+        <!-- Education List -->
+        <ul class="list-group" id="eduList">
+          {% for edu in education %}
+          <li class="list-group-item d-flex justify-content-between align-items-start border-1 rounded mb-2 shadow-sm">
+            <div>
+              <strong>{{ edu.degree }}</strong> at <em>{{ edu.institution }}</em>
+              {% if edu.year %}
+              <p class="mb-0 text-muted small">{{ edu.year }}</p>
+              {% endif %}
+            </div>
+            <a href="{% url 'delete_education' edu.id %}" class="btn btn-sm btn-danger">Delete</a>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-center text-muted">No education yet.</li>
+          {% endfor %}
+        </ul>
+
+        <!-- Pagination -->
+        {% if education.has_other_pages %}
+        <nav class="mt-4">
+          <ul class="pagination justify-content-center">
+            {% if education.has_previous %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ education.previous_page_number }}">Previous</a>
+            </li>
+            {% endif %}
+
+            {% for num in education.paginator.page_range %}
+              {% if education.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+              {% elif num >= education.number|add:'-1' and num <= education.number|add:'1' %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+              {% endif %}
+            {% endfor %}
+
+            {% if education.has_next %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ education.next_page_number }}">Next</a>
+            </li>
+            {% endif %}
+          </ul>
+        </nav>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const eduInput = document.getElementById('eduSearch');
+  const eduList = document.getElementById('eduList');
+
+  // Store original text at page load
+  eduList.querySelectorAll('li').forEach(item => {
+    const strong = item.querySelector('strong');
+    const emTag = item.querySelector('em');
+    const p = item.querySelector('p');
+
+    if (strong && !strong.dataset.original) strong.dataset.original = strong.textContent;
+    if (emTag && !emTag.dataset.original) emTag.dataset.original = emTag.textContent;
+    if (p && !p.dataset.original) p.dataset.original = p.textContent;
+  });
+
+  eduInput.addEventListener('keyup', function() {
+    const filter = eduInput.value.toLowerCase().trim();
+
+    eduList.querySelectorAll('li').forEach(item => {
+      const strong = item.querySelector('strong');
+      const emTag = item.querySelector('em');
+      const p = item.querySelector('p');
+
+      const degreeText = strong ? strong.dataset.original.toLowerCase() : '';
+      const institutionText = emTag ? emTag.dataset.original.toLowerCase() : '';
+      const yearText = p ? p.dataset.original.toLowerCase() : '';
+
+      if (filter === '' || degreeText.includes(filter) || institutionText.includes(filter) || yearText.includes(filter)) {
+        item.style.display = '';
+
+        // Highlight matches
+        if (strong) strong.innerHTML = filter ? strong.dataset.original.replace(new RegExp(`(${filter})`, 'gi'), '<mark>$1</mark>') : strong.dataset.original;
+        if (emTag) emTag.innerHTML = filter ? emTag.dataset.original.replace(new RegExp(`(${filter})`, 'gi'), '<mark>$1</mark>') : emTag.dataset.original;
+        if (p) p.innerHTML = filter ? p.dataset.original.replace(new RegExp(`(${filter})`, 'gi'), '<mark>$1</mark>') : p.dataset.original;
+
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

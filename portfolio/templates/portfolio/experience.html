@@ -1,0 +1,132 @@
+{% extends "portfolio/base.html" %}
+{% block content %}
+<style>
+  .row {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  body {
+    overflow-x: hidden;
+  }
+</style>
+
+<div class="container py-5">
+  <h2 class="mb-5 text-center">Experience Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- Add Experience Card -->
+    <div class="col-lg-5 col-md-12">
+      <div class="card border-0 shadow-lg rounded h-100 p-4">
+        <h3 class="mb-4 text-primary">Add Experience</h3>
+        <p class="text-muted mb-3">Add your work experience including position, company, and duration.</p>
+        <form method="POST">
+          {% csrf_token %}
+          {{ experience_form.as_p }}
+          <button type="submit" name="save_experience" class="btn btn-primary mt-3 w-100">Add Experience</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Existing Experience Card -->
+    <div class="col-lg-7 col-md-12">
+      <div class="card border-0 shadow-lg rounded h-100 p-4">
+        <h3 class="mb-4 text-success">Existing Experience</h3>
+        <p class="text-muted mb-3">Search, view, or delete experiences below.</p>
+
+        <!-- Search Box -->
+        <input type="text" id="expSearch" class="form-control mb-4" placeholder="Search Experience...">
+
+        <!-- Experience List -->
+        <ul class="list-group" id="expList">
+          {% for exp in experiences %}
+          <li class="list-group-item d-flex justify-content-between align-items-start border-1 rounded mb-2 shadow-sm">
+            <div>
+              <strong>{{ exp.position }}</strong> at <em>{{ exp.company }}</em>
+              {% if exp.duration %}
+              <p class="mb-0 text-muted small">{{ exp.duration }}</p>
+              {% endif %}
+            </div>
+            <a href="{% url 'delete_experience' exp.id %}" class="btn btn-sm btn-danger">Delete</a>
+          </li>
+          {% empty %}
+          <li class="list-group-item text-center text-muted">No experience yet.</li>
+          {% endfor %}
+        </ul>
+
+        <!-- Pagination -->
+        {% if experiences.has_other_pages %}
+        <nav class="mt-4">
+          <ul class="pagination justify-content-center">
+            {% if experiences.has_previous %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ experiences.previous_page_number }}">Previous</a>
+            </li>
+            {% endif %}
+
+            {% for num in experiences.paginator.page_range %}
+              {% if experiences.number == num %}
+                <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+              {% elif num >= experiences.number|add:'-1' and num <= experiences.number|add:'1' %}
+                <li class="page-item"><a class="page-link" href="?page={{ num }}">{{ num }}</a></li>
+              {% endif %}
+            {% endfor %}
+
+            {% if experiences.has_next %}
+            <li class="page-item">
+              <a class="page-link" href="?page={{ experiences.next_page_number }}">Next</a>
+            </li>
+            {% endif %}
+          </ul>
+        </nav>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('expSearch');
+  const experienceList = document.getElementById('expList');
+
+  // Store original text at page load
+  experienceList.querySelectorAll('li').forEach(item => {
+    const strong = item.querySelector('strong');
+    const emTag = item.querySelector('em');
+    const p = item.querySelector('p');
+
+    if (strong && !strong.dataset.original) strong.dataset.original = strong.textContent;
+    if (emTag && !emTag.dataset.original) emTag.dataset.original = emTag.textContent;
+    if (p && !p.dataset.original) p.dataset.original = p.textContent;
+  });
+
+  searchInput.addEventListener('keyup', function() {
+    const filter = searchInput.value.toLowerCase().trim();
+
+    experienceList.querySelectorAll('li').forEach(item => {
+      const strong = item.querySelector('strong');
+      const emTag = item.querySelector('em');
+      const p = item.querySelector('p');
+
+      const titleText = strong ? strong.dataset.original.toLowerCase() : '';
+      const companyText = emTag ? emTag.dataset.original.toLowerCase() : '';
+      const durationText = p ? p.dataset.original.toLowerCase() : '';
+
+      if (filter === '' || titleText.includes(filter) || companyText.includes(filter) || durationText.includes(filter)) {
+        item.style.display = '';
+
+        // Highlight matches
+        if (strong) strong.innerHTML = filter ? strong.dataset.original.replace(new RegExp(`(${filter})`, 'gi'), '<mark>$1</mark>') : strong.dataset.original;
+        if (emTag) emTag.innerHTML = filter ? emTag.dataset.original.replace(new RegExp(`(${filter})`, 'gi'), '<mark>$1</mark>') : emTag.dataset.original;
+        if (p) p.innerHTML = filter ? p.dataset.original.replace(new RegExp(`(${filter})`, 'gi'), '<mark>$1</mark>') : p.dataset.original;
+
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+});
+</script>
+
+{% endblock %}

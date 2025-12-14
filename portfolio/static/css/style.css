@@ -1,0 +1,19 @@
+body { font-family: "Poppins", sans-serif; scroll-behavior: smooth; background:#f4f6f9; }
+
+.navbar { background: linear-gradient(135deg, #0d6efd, #6f42c1); box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+.navbar .nav-link { color:#fff !important; margin:0 10px; }
+
+.sidebar {
+  position: fixed; top: 56px; left:0; height: 100%; width:220px; background:#1f1f1f; padding-top:20px; overflow-y:auto;
+}
+.sidebar .nav-link { color:#bbb; font-weight:500; padding:12px 20px; border-left:3px solid transparent; transition:all 0.3s; }
+.sidebar .nav-link:hover { background:#2c2c2c; color:#fff; }
+.sidebar .nav-link.active { color:#fff; background:#0d6efd; border-left:3px solid #ffb400; }
+
+.content { margin-left:240px; padding:80px 30px; background:#f8f9fa; min-height:100vh; }
+
+.card { border-radius:15px; box-shadow:0 8px 20px rgba(0,0,0,0.1); margin-bottom:30px; }
+.list-group-item { border-radius:10px; margin-bottom:5px; transition:0.3s; }
+.list-group-item:hover { background:#e9ecef; }
+.btn-primary { background: linear-gradient(135deg,#0d6efd,#6f42c1); border:none; transition:0.3s; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow:0 5px 15px rgba(0,0,0,0.2); }

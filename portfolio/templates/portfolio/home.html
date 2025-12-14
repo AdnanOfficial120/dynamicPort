@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adnan Dev Portfolio</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>
+/* General */
+body { 
+  font-family:"Poppins", Arial, sans-serif; 
+  scroll-behavior:smooth; 
+  background:linear-gradient(135deg,#0f2027,#203a43,#2c5364); 
+  color:#eee;
+}
+a { text-decoration:none; transition:0.3s; }
+a:hover { text-decoration:none; color:#ffb400; }
+
+/* Navbar */
+nav.navbar { 
+  background:rgba(0,0,0,0.6); 
+  backdrop-filter:blur(12px);
+  box-shadow:0 5px 25px rgba(0,0,0,0.4); 
+  padding:0.9rem 0;
+}
+.navbar-brand { font-weight:900; font-size:2rem; color:#fff !important; letter-spacing:2px; }
+.navbar-brand:hover { color:#ffb400 !important; }
+.navbar .nav-link.btn { 
+  margin:0 6px; font-weight:500; border-radius:50px; padding:10px 22px; 
+  background: linear-gradient(135deg,#ff512f,#dd2476); 
+  color:white !important; 
+  box-shadow:0 4px 15px rgba(0,0,0,0.3);
+}
+.navbar .nav-link.btn:hover { transform: translateY(-3px) scale(1.05); box-shadow:0 12px 30px rgba(0,0,0,0.45); }
+
+/* Hero */
+header { 
+  height:100vh; 
+  display:flex; align-items:center; justify-content:center; text-align:center; 
+  color:white; 
+  background: url('https://images.unsplash.com/photo-1506748686214-e9df14d4d9d0?auto=format&fit=crop&w=1950&q=80') center/cover no-repeat;
+  position:relative;
+}
+header::after { 
+  content:''; position:absolute; top:0; left:0; width:100%; height:100%; 
+  background:rgba(0,0,0,0.6); z-index:0;
+}
+header div { position:relative; z-index:1; max-width:700px; }
+header h1 { 
+  font-size:3.5rem; font-weight:900; margin-bottom:20px; letter-spacing:1px; 
+  background:linear-gradient(45deg,#ffb400,#ff6f61); 
+  background-clip:text; 
+  -webkit-background-clip:text; 
+  -webkit-text-fill-color:transparent; 
+  color:transparent;
+  text-shadow:0 4px 20px rgba(255,255,255,0.3);
+}
+header p { font-size:1.3rem; line-height:1.7; margin-bottom:35px; color:#ddd; }
+header .btn-primary { 
+  border-radius:50px; font-weight:700; padding:16px 38px; 
+  background: linear-gradient(135deg,#36d1dc,#5b86e5); 
+  border:none; box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+header .btn-primary:hover { 
+  transform: translateY(-4px) scale(1.05); 
+  box-shadow:0 15px 35px rgba(0,0,0,0.5);
+}
+
+/* Sections */
+section { padding:100px 10%; position:relative; }
+section h2 { 
+  font-size:2.8rem; font-weight:900; text-align:center; margin-bottom:60px; 
+  background:linear-gradient(45deg,#36d1dc,#5b86e5); 
+  background-clip:text; 
+  -webkit-background-clip:text; 
+  -webkit-text-fill-color:transparent; 
+  color:transparent;
+  position:relative;
+}
+section h2::after { 
+  content:''; width:100px; height:4px; 
+  background:#ffb400; 
+  display:block; margin:15px auto 0; border-radius:3px;
+}
+
+/* Cards */
+.card { 
+  border-radius:20px; 
+  background:rgba(255,255,255,0.05); 
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 10px 30px rgba(0,0,0,0.4); 
+  transition:all 0.4s ease;
+  color:#eee;
+}
+.card:hover { transform: translateY(-10px) scale(1.04); box-shadow:0 20px 50px rgba(0,0,0,0.6); }
+.card-img-top { border-top-left-radius:20px; border-top-right-radius:20px; height:220px; object-fit:cover; }
+.card-body h5 { font-weight:700; color:#ffb400; font-size:1.3rem; }
+.card-body p { color:#ccc; font-size:0.95rem; line-height:1.5; }
+
+/* Skills */
+.skills { display:flex; flex-wrap:wrap; justify-content:center; gap:18px; }
+.skill-item { 
+  background: linear-gradient(135deg,#ff512f,#dd2476); 
+  color:white; font-weight:600; padding:14px 28px; 
+  border-radius:50px; 
+  box-shadow:0 6px 20px rgba(0,0,0,0.3);
+  transition:0.4s;
+}
+.skill-item:hover { transform: scale(1.15) rotate(-2deg); box-shadow:0 12px 35px rgba(0,0,0,0.6); }
+
+/* Footer */
+footer { background:#000; color:white; text-align:center; padding:40px 15px; }
+footer a { color:#ffb400; margin:0 10px; font-size:1.2rem; transition:0.3s; }
+footer a:hover { color:#ff6f61; }
+
+/* Responsive */
+@media (max-width:768px) {
+    header h1 { font-size:2.3rem; }
+    header p { font-size:1rem; }
+    .navbar .nav-link.btn { padding:8px 18px; font-size:0.9rem; }
+    .skill-item { width:100%; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">Dynamic Portfolio</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link btn" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link btn" href="#skills">Skills</a></li>
+        <li class="nav-item"><a class="nav-link btn" href="#experience">Experience</a></li>
+        <li class="nav-item"><a class="nav-link btn" href="#education">Education</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header>
+  <div>
+    <h1>Hi, I'm Adnan, a Passionate Developer</h1>
+    <p>Showcasing dynamic Projects, Skills, Experience & Education in a modern portfolio</p>
+    <a href="#projects" class="btn btn-primary btn-lg"><i class="fas fa-rocket"></i> Explore My Work</a>
+  </div>
+</header>
+
+<!-- Projects Section -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for project in projects %}
+    <div class="col">
+      <div class="card h-100">
+        {% if project.image %}
+        <img src="{{ project.image.url }}" class="card-img-top" alt="{{ project.title }}">
+        {% endif %}
+        <div class="card-body">
+          <h5 class="card-title">{{ project.title }}</h5>
+          <p class="card-text">{{ project.description|truncatewords:25 }}</p>
+          {% if project.link %}
+          <a href="{{ project.link }}" class="btn btn-sm mt-2" style="background:linear-gradient(135deg,#36d1dc,#5b86e5); border:none; border-radius:30px; color:#fff;" target="_blank"><i class="fas fa-external-link-alt"></i> View</a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center">No projects added yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Skills Section -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    {% for skill in skills %}
+    <div class="skill-item">{{ skill.name }} ({{ skill.level }})</div>
+    {% empty %}
+    <p class="text-center">No skills added yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Experience Section -->
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for exp in experiences %}
+    <div class="col">
+      <div class="card p-3 h-100">
+        <h5 class="card-title">{{ exp.role }}</h5>
+        <p><strong>Company:</strong> {{ exp.company }}</p>
+        <p><strong>Duration:</strong> {{ exp.start_date }} - {% if exp.end_date %}{{ exp.end_date }}{% else %}Present{% endif %}</p>
+        {% if exp.description %}<p>{{ exp.description }}</p>{% endif %}
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center">No experience added yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Education Section -->
+<section id="education">
+  <h2>Education</h2>
+  <div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for edu in education %}
+    <div class="col">
+      <div class="card p-3 h-100">
+        <h5 class="card-title">{{ edu.degree }}</h5>
+        <p><strong>Institution:</strong> {{ edu.institution }}</p>
+        <p><strong>Years:</strong> {{ edu.start_year }} - {{ edu.end_year }}</p>
+        {% if edu.description %}<p>{{ edu.description }}</p>{% endif %}
+      </div>
+    </div>
+    {% empty %}
+    <p class="text-center">No education added yet.</p>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>&copy; {{ now.year }} Adnan Dev Portfolio. All rights reserved.</p>
+  <p>
+    <a href="#"><i class="fab fa-linkedin"></i></a>
+    <a href="#"><i class="fab fa-github"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

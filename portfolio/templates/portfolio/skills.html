@@ -1,0 +1,105 @@
+{% extends "portfolio/base.html" %}
+{% block content %}
+<style>
+  .row {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  body {
+    overflow-x: hidden;
+  }
+</style>
+
+<div class="container py-5">
+  <h2 class="mb-5 text-center">Skills Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- Add Skill Card -->
+    <div class="col-lg-5 col-md-12">
+      <div class="card border-0 shadow-lg rounded h-100 p-4">
+        <h3 class="mb-4 text-primary">Add Skill</h3>
+        <p class="text-muted mb-3">
+          Add a new skill along with its level and percentage to keep your skillset updated.
+        </p>
+        <form method="POST">
+          {% csrf_token %}
+          {{ skill_form.as_p }}
+          <button type="submit" name="save_skill" class="btn btn-primary mt-3 w-100">
+            Add Skill
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Existing Skills Card -->
+    <div class="col-lg-7 col-md-12">
+      <div class="card border-0 shadow-lg rounded h-100 p-4">
+        <h3 class="mb-4 text-success">Existing Skills</h3>
+        <p class="text-muted mb-3">Search and manage your skills below.</p>
+
+        <!-- Live Search Box -->
+        <input
+          type="text"
+          id="skillSearch"
+          class="form-control mb-4"
+          placeholder="Search Skills..."
+          autocomplete="off"
+        >
+
+        <!-- Skills List -->
+        <ul class="list-group" id="skillList">
+          {% include 'portfolio/skills_list.html' %}
+        </ul>
+
+        <!-- Pagination (optional) -->
+        <div id="paginationSection">
+          {% if skills.has_other_pages %}
+          <nav class="mt-4">
+            <ul class="pagination justify-content-center">
+              {% if skills.has_previous %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ skills.previous_page_number }}">Previous</a>
+              </li>
+              {% endif %}
+              {% for num in skills.paginator.page_range %}
+              {% if skills.number == num %}
+              <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+              {% elif num >= skills.number|add:'-1' and num <= skills.number|add:'1' %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+              </li>
+              {% endif %}
+              {% endfor %}
+              {% if skills.has_next %}
+              <li class="page-item">
+                <a class="page-link" href="?page={{ skills.next_page_number }}">Next</a>
+              </li>
+              {% endif %}
+            </ul>
+          </nav>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AJAX Search Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const searchInput = document.getElementById('skillSearch');
+  const skillList = document.getElementById('skillList');
+
+  searchInput.addEventListener('keyup', function() {
+    const query = searchInput.value.trim();
+
+    fetch(`/ajax/search-skills/?q=${encodeURIComponent(query)}`)
+      .then(response => response.json())
+      .then(data => {
+        skillList.innerHTML = data.html;
+      })
+      .catch(error => console.error('Error:', error));
+  });
+});
+</script>
+{% endblock %}

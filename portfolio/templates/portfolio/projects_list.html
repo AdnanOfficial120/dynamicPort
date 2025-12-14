@@ -1,0 +1,42 @@
+<ul class="list-group">
+  {% for project in projects %}
+  <li class="list-group-item d-flex justify-content-between align-items-start border-1 rounded mb-2 shadow-sm">
+    <div>
+      <strong>{{ project.title }}</strong>
+      {% if project.description %}
+      <p class="mb-0 text-muted small">{{ project.description|truncatewords:15 }}</p>
+      {% endif %}
+    </div>
+    <a href="{% url 'delete_project' project.id %}" class="btn btn-sm btn-danger">Delete</a>
+  </li>
+  {% empty %}
+  <li class="list-group-item text-center text-muted">No projects found.</li>
+  {% endfor %}
+</ul>
+
+<!-- Pagination -->
+{% if projects.has_other_pages %}
+<nav class="mt-4">
+  <ul class="pagination justify-content-center">
+    {% if projects.has_previous %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{ projects.previous_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}">Previous</a>
+    </li>
+    {% endif %}
+
+    {% for num in projects.paginator.page_range %}
+      {% if projects.number == num %}
+        <li class="page-item active"><span class="page-link">{{ num }}</span></li>
+      {% elif num >= projects.number|add:'-1' and num <= projects.number|add:'1' %}
+        <li class="page-item"><a class="page-link" href="?page={{ num }}{% if search_query %}&q={{ search_query }}{% endif %}">{{ num }}</a></li>
+      {% endif %}
+    {% endfor %}
+
+    {% if projects.has_next %}
+    <li class="page-item">
+      <a class="page-link" href="?page={{ projects.next_page_number }}{% if search_query %}&q={{ search_query }}{% endif %}">Next</a>
+    </li>
+    {% endif %}
+  </ul>
+</nav>
+{% endif %}

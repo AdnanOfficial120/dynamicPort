@@ -1,0 +1,10 @@
+{% for skill in skills %}
+<li class="list-group-item d-flex justify-content-between align-items-start border-1 rounded mb-2 shadow-sm">
+  <div>
+    <strong>{{ skill.name }}</strong> ({{ skill.level }}) - {{ skill.percentage }}%
+  </div>
+  <a href="{% url 'delete_skill' skill.id %}" class="btn btn-sm btn-danger">Delete</a>
+</li>
+{% empty %}
+<li class="list-group-item text-center text-muted">No skills found.</li>
+{% endfor %}

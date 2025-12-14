@@ -1,0 +1,85 @@
+{% extends "portfolio/base.html" %}
+{% block content %}
+<style>
+  .row {
+    margin-right: 0;
+    margin-left: 0;
+  }
+  body {
+    overflow-x: hidden;
+  }
+</style>
+
+<div class="container py-5">
+  <h2 class="mb-5 text-center">Projects Dashboard</h2>
+
+  <div class="row g-4">
+    <!-- Add Project Card -->
+    <div class="col-lg-5 col-md-12">
+      <div class="card border-0 shadow-lg rounded h-100 p-4">
+        <h3 class="mb-4 text-primary">Add Project</h3>
+        <p class="text-muted mb-3">Fill out the form below to add a new project.</p>
+        <form method="POST" enctype="multipart/form-data">
+          {% csrf_token %}
+          {{ project_form.as_p }}
+          <button type="submit" name="save_project" class="btn btn-primary mt-3 w-100">Add Project</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Existing Projects Card -->
+    <div class="col-lg-7 col-md-12">
+      <div class="card border-0 shadow-lg rounded h-100 p-4">
+        <h3 class="mb-4 text-success">Existing Projects</h3>
+        <p class="text-muted mb-3">Search and manage your projects below.</p>
+
+        <!-- Live Search Input -->
+        <input type="text" id="projectSearch" class="form-control mb-4" placeholder="Search Projects...">
+
+        <!-- Projects List -->
+        <div id="projectList">
+          {% include 'portfolio/projects_list.html' %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AJAX Script -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const input = document.getElementById('projectSearch');
+  const list = document.getElementById('projectList');
+
+  // Function to load projects dynamically
+  function loadProjects(url) {
+    fetch(url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(response => response.text())
+      .then(html => {
+        list.innerHTML = html;
+      });
+  }
+
+  // Live search
+  input.addEventListener('keyup', function() {
+    const query = input.value.trim();
+    loadProjects(`/projects/ajax/?q=${query}`);
+  });
+
+  // Handle pagination click via event delegation
+  list.addEventListener('click', function(e) {
+    if (e.target.classList.contains('ajax-page')) {
+      e.preventDefault();
+      const url = e.target.getAttribute('href');
+
+      // Keep search active when switching pages
+      const query = input.value.trim();
+      const finalUrl = query ? `${url}&q=${query}` : url;
+
+      loadProjects(finalUrl);
+    }
+  });
+});
+</script>
+
+{% endblock %}
